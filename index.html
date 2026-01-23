@@ -155,6 +155,35 @@ textarea{
 }
 
 
+#noteAreaBox{
+  margin-top:20px;
+  padding:12px;
+  border:2px solid #ddd;
+  border-radius:8px;
+  background:#fafafa;
+  font-family:Arial, sans-serif;
+  font-size:18px;
+}
+
+#noteAreaBox h3{
+  margin:0 0 8px 0;
+  font-size:18px;
+}
+
+#noteArea{
+  width:100%;
+  height:180px;
+  font-family:Arial, sans-serif;
+  font-size:18px;
+  padding:-30px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  resize:vertical;
+}
+
+
+
+
 </style>
 </head>
 
@@ -183,6 +212,13 @@ textarea{
 
 <button id="submitBtn">Submit</button>
 <button id="exportPdfBtn">Export PDF</button>
+
+<div id="noteAreaBox">
+  <h3>Ghi chú của thí sinh:</h3>
+  <textarea id="noteArea" placeholder="..."></textarea>
+</div>
+
+
 
 <div id="resultBox">
   <h2 id="score"></h2>
