@@ -388,12 +388,12 @@ questions:[
 ];
 
 const answerKey={
-  "p1-1":"A",
+  "p1-36":"A",
   "p2-1-1":"C",
   "p2-2-1":"B",
-  "p2-3-1":"D",
-  "p3-1-1":"A",
-  "p3-2-1":"C"
+  "p2-3-22":"D",
+  "p3-1-22":"A",
+  "p3-2-29":"C"
 };
 
 const explanationText = `
@@ -402,7 +402,7 @@ Question 2: ...
 PASTE FULL WORD TEXT HERE
 `;
 
-let studentAnswers=JSON.parse(localStorage.getItem("answers")||"{}");
+let studentAnswers={};
 let locked=false;
 
 // ---------------- RENDER ----------------
@@ -462,14 +462,13 @@ renderPart1(); renderPart2(); renderPart3();
 document.addEventListener("change",e=>{
   if(e.target.type==="radio" && !locked){
     studentAnswers[e.target.name]=e.target.value;
-    localStorage.setItem("answers",JSON.stringify(studentAnswers));
     updateProgress();
   }
 });
 
 // ---------------- PROGRESS BAR ----------------
 function updateProgress(){
-  let total=Object.keys(answerKey).length;
+  let total = document.querySelectorAll("input[type=radio]").length / 4;
   let done=Object.keys(studentAnswers).length;
   let percent=Math.round(done/total*100);
   let bar=document.getElementById("progressBar");
