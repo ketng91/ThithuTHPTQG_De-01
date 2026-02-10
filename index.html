@@ -207,7 +207,7 @@ textarea{
 <!-- ===== FIXED HEADER ===== -->
 <div id="examHeader">
   <div class="headerRow">
-    <h2>LỚP ANH THẦY KẾT - THI THỬ THPTQG - ĐỀ 01</h2>
+    <h2>LỚP ANH THẦY KẾT - THI THỬ THPTQG 2026 - ĐỀ 01 - Phú Thọ</h2>
     <div id="timer">Time: 50:00</div>
   </div>
 
@@ -578,11 +578,73 @@ report += explanationText;
 };
 
 // ---------------- EXPORT PDF ----------------
-document.getElementById("exportPdfBtn").onclick=function(){
-  const {jsPDF}=window.jspdf;
-  let doc=new jsPDF();
-  doc.text(document.getElementById("explainArea").value,10,10);
-  doc.save("THPTQG_Result.pdf");
+// ---------------- EXPORT PDF (BY SECTION) ----------------
+document.getElementById("exportPdfBtn").onclick = function () {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  let y = 12;
+  const lineHeight = 7;
+
+  function addLine(text) {
+    if (y > 280) {
+      doc.addPage();
+      y = 12;
+    }
+    doc.text(text, 10, y);
+    y += lineHeight;
+  }
+
+  // ===== HEADER =====
+  addLine("THI THU THPTQG - BANG GHI DAP AN HOC SINH");
+  addLine("=====================================");
+  addLine("");
+
+  // ===== SECTION 1 =====
+  addLine("SECTION 1 - Utterance Ordering");
+  part1.forEach((q, idx) => {
+    const ans = studentAnswers[q.key] || "∅";
+    addLine(`Q${idx + 1}: ${ans}`);
+  });
+
+  addLine("");
+  addLine("-------------------------------------");
+  addLine("");
+
+  // ===== SECTION 2 =====
+  addLine("SECTION 2 - Cloze Passage");
+  let countP2 = 6;
+  part2.forEach(p => {
+    p.questions.forEach(q => {
+      const ans = studentAnswers[q.key] || "∅";
+      addLine(`Q${countP2}: ${ans}`);
+      countP2++;
+    });
+  });
+
+  addLine("");
+  addLine("-------------------------------------");
+  addLine("");
+
+  // ===== SECTION 3 =====
+  addLine("SECTION 3 - Reading Comprehension");
+  let countP3 = 23;
+  part3.forEach(p => {
+    p.questions.forEach(q => {
+      const ans = studentAnswers[q.key] || "∅";
+      addLine(`Q${countP3}: ${ans}`);
+      countP3++;
+    });
+  });
+
+  // ===== NOTES =====
+  addLine("");
+  addLine("=====================================");
+  addLine("GHI CHU CUA THI SINH:");
+  const note = document.getElementById("noteArea").value || "(Khong co)";
+  doc.text(note, 10, y, { maxWidth: 180 });
+
+  doc.save("Record_Dap_An_Hoc_Sinh.pdf");
 };
 
 let lastSelection = null;
