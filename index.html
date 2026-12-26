@@ -2,203 +2,385 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<title>THI THỬ THPTQG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THI THỬ THPTQG 2026 - LỚP ANH THẦY KẾT</title>
 <style>
+/* ===== BASE - PASTEL APPLE ORCHARD THEME ===== */
+:root{
+  --bg-green: #eaf6ea;
+  --bg-cream: #fffdf7;
+  --card-border: #cde4c9;
+  --apple-red: #d95d67;
+  --apple-red-dark: #b8424c;
+  --leaf-green: #4e8c57;
+  --leaf-dark: #34633c;
+  --soft-pink: #fdecef;
+  --soft-mint: #eff9ef;
+  --soft-butter: #fff8e6;
+  --text-main: #2c3a2e;
+}
 
-/* ===== BASE ===== */
 body{
-  font-family:"Times New Roman", serif;
-  font-size:19px;
-  background:#2D3C59;
-  margin:0;
-  padding:0;
-  padding-top:90px;
+  font-family: "Times New Roman", serif;
+  font-size: 19px;
+  background: linear-gradient(180deg, #e5f4e3 0%, #f6fbf0 45%, #fdeef0 100%);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  padding-top: 96px;
 }
 
 /* ===== FIXED HEADER ===== */
 #examHeader{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  background:#fff;
-  z-index:9999;
-  padding:10px 15px;
-  border-bottom:2px solid #ccc;
-  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 253, 247, 0.96);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  padding: 10px 16px;
+  border-bottom: 3px solid #a8d5a2;
+  box-shadow: 0 3px 12px rgba(78, 140, 87, 0.14);
+  box-sizing: border-box;
 }
 
-/* hàng title + timer */
 .headerRow{
-  display:flex;
-  justify-content:center; /* căn giữa toàn bộ */
-  align-items:center;
-  gap:40px; /* khoảng cách title - timer */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
 }
 
 #examHeader h2{
-  margin:0;
-  font-size:19px;
-  font-weight:600;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--leaf-dark);
 }
 
 #timer{
-  font-size:19px;
-  font-weight:bold;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--apple-red-dark);
+  background: var(--soft-pink);
+  border: 1.5px solid #f2c2c8;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
-/* progress bar */
 #progressWrap{
-  width:100%;
-  background:#ddd;
-  border-radius:10px;
-  overflow:hidden;
-  height:10px;
-  margin-top:6px;
+  width: 100%;
+  max-width: 900px;
+  margin: 8px auto 0;
+  background: #e2eee0;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 16px;
+  border: 1px solid #c5dfc1;
 }
 
 #progressBar{
-  height:100%;
-  width:0%;
-  background:#4caf50;
-  text-align:center;
-  color:white;
-  font-size:10px;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #74b876 0%, #e47881 100%);
+  text-align: center;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 16px;
+  transition: width 0.25s ease;
 }
 
 /* ===== MAIN CONTAINER ===== */
 .container{
-  max-width:900px;
-  margin:auto;
-  background:#fff;
-  padding:15px;
-  border-radius:8px;
-  margin-top:140px; /* tránh header che nội dung */
+  max-width: 920px;
+  margin: 24px auto 50px;
+  background: var(--bg-cream);
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 2px solid var(--card-border);
+  box-shadow: 0 8px 24px rgba(52, 99, 60, 0.10);
+  box-sizing: border-box;
+}
+
+.bannerRibbon{
+  text-align: center;
+  background: linear-gradient(90deg, #fdecef 0%, #fff8e6 50%, #ebf7eb 100%);
+  border: 1.5px dashed #b9d9b5;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: var(--leaf-dark);
+}
+
+/* ===== STUDENT INFO ===== */
+.studentBox{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  background: var(--soft-mint);
+  border: 2px solid #c6e2c2;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 24px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+.studentBox label{
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: var(--leaf-dark);
+}
+
+.studentBox select, .studentBox input{
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 15px;
+  border: 1.5px solid #b1d4ac;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-main);
+  box-sizing: border-box;
+  outline: none;
+}
+
+.studentBox select:focus, .studentBox input:focus{
+  border-color: var(--apple-red);
+  box-shadow: 0 0 0 3px rgba(217, 93, 103, 0.15);
+}
+
+.studentBox input[readonly]{
+  background: var(--soft-pink);
+  border-color: #f0b9c0;
+  color: var(--apple-red-dark);
+  font-weight: bold;
+}
+
+#customNameWrap{
+  margin-top: 8px;
+  display: none;
 }
 
 /* ===== EXAM PARTS ===== */
-.part{margin-bottom:20px}
-.part h3{font-size:19px; margin-bottom:8px}
+.part{
+  margin-bottom: 28px;
+}
+
+.part h3{
+  font-size: 19px;
+  margin: 0 0 12px 0;
+  padding: 10px 14px;
+  background: #eef7ec;
+  border-left: 6px solid var(--apple-red);
+  border-radius: 10px;
+  color: var(--leaf-dark);
+}
 
 .question{
-  margin-bottom:10px;
-  padding:8px;
-  border:1px solid #ddd;
-  border-radius:6px;
-  font-size:19px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid #d5e6d2;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 19px;
+  line-height: 1.5;
 }
 
-.passageBox{
-  border:1px solid #999;
-  padding:8px;
-  height:350px;
-  overflow-y:auto;
-  background:#fafafa;
-  margin-bottom:20px;
-  margin-top:20px;
-  font-size:19px;
-}
-
-.qBox{
-  border:1px solid #ccc;
-  padding:8px;
-  height:250px;
-  overflow-y:auto;
-  background:#EFFFFD;
-  font-size:19px;
-}
-
-.timeWarning{
-  color:red;
-  font-weight:bold;
-}
-
-
-button{
-  padding:8px 14px;
-  margin:6px;
-  cursor:pointer;
-  font-size:16px;
-}
-
-/* RESULT */
-#resultBox{
-  display:none;
-  border-top:2px solid #000;
-  margin-top:20px;
-  padding-top:10px;
-}
-
-textarea{
-  width:100%;
-  height:250px;
-  font-size:19px;
-}
-
-.locked input{
-  pointer-events:none;
-  opacity:0.6;
-}
-
-/* PRINT FIX */
-@media print{
-  #examHeader{position:fixed;}
-}
-
-
-/* MOBILE RESPONSIVE */
-@media (max-width: 768px){
-
-  .passageBox{
-    height:100px; /* tăng chiều cao đoạn đọc */
-  }
-
-  .qBox{
-    height:600px; /* tăng phần câu hỏi */
-  }
-
-}
-
-
-
-.highlight {
-  background: yellow;
+.question label, .qBox label{
+  display: inline-block;
+  margin: 3px 0;
   cursor: pointer;
 }
-.passageBox, .qBox {
+
+/* AUTO-SIZING PASSAGE & QUESTION BOXES (NO AWKWARD EXTRA BLANK SPACE) */
+.passageBox{
+  border: 1.5px solid #c9dec6;
+  border-radius: 12px;
+  padding: 14px 16px;
+  height: auto;
+  overflow: visible;
+  background: var(--soft-butter);
+  margin-top: 16px;
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.55;
   white-space: pre-wrap;
 }
 
+.qBox{
+  border: 1.5px solid #d4e8d4;
+  border-radius: 12px;
+  padding: 12px 16px;
+  height: auto;
+  overflow: visible;
+  background: #f6fbf5;
+  margin-bottom: 20px;
+  font-size: 19px;
+  line-height: 1.48;
+}
+
+.qBox p{
+  margin: 10px 0 4px;
+}
+.qBox p:first-child{
+  margin-top: 2px;
+}
+
+.essayItem{
+  margin-bottom: 14px;
+  padding: 13px 15px;
+  border: 1.5px solid #f0cfd4;
+  border-radius: 12px;
+  background: #fff9fa;
+  line-height: 1.5;
+}
+
+.essayInput{
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 6px;
+  font-family: "Times New Roman", serif;
+  font-size: 18px;
+  border: 1.5px solid #e6b8bf;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.timeWarning{
+  color: #fff !important;
+  background: #d95d67 !important;
+  border-color: #b8424c !important;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.btnRow{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+button{
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  border-radius: 24px;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #e06a73 0%, #c94e58 100%);
+  box-shadow: 0 3px 8px rgba(201, 78, 88, 0.25);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover{ transform: translateY(-1px); opacity: 0.95; }
+
+button#exportPdfBtn{
+  background: linear-gradient(135deg, #5e9c67 0%, #447a4c 100%);
+  box-shadow: 0 3px 8px rgba(68, 122, 76, 0.25);
+}
 
 #noteAreaBox{
-  margin-top:20px;
-  padding:12px;
-  border:2px solid #ddd;
-  border-radius:8px;
-  background:#fafafa;
-  font-family:Arial, sans-serif;
-  font-size:18px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1.5px dashed #bfd9bb;
+  border-radius: 12px;
+  background: var(--soft-mint);
 }
 
 #noteAreaBox h3{
-  margin:0 0 8px 0;
-  font-size:18px;
+  margin: 0 0 8px 0;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  color: var(--leaf-dark);
 }
 
-#noteArea{
-  width:100%;
-  height:180px;
-  font-family:Arial, sans-serif;
-  font-size:18px;
-  padding:-30px;
-  border-radius:6px;
-  border:1px solid #ccc;
-  resize:vertical;
+textarea#noteArea, textarea#explainArea{
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1.5px solid #c5ddc2;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #fff;
 }
 
+textarea#noteArea{ height: 120px; resize: vertical; }
+textarea#explainArea{ height: 220px; }
 
+#resultBox{
+  display: none;
+  border-top: 2px dashed #b9d9b5;
+  margin-top: 22px;
+  padding-top: 16px;
+}
 
+#score{
+  color: var(--apple-red-dark);
+  margin: 0 0 8px 0;
+}
 
+#timeSummary{
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: var(--leaf-dark);
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+#saveStatus{
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--soft-butter);
+  border: 1px solid #ecd9a4;
+  margin-bottom: 14px;
+}
+
+.reviewCard{
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.reviewCorrect{ background: #e9f8ec; border-color: #6ab075; }
+.reviewWrong{ background: #fdecef; border-color: #de7d86; }
+.reviewEssay{ background: #fff8e6; border-color: #e6b85c; }
+
+.locked input, .locked select, .locked textarea.essayInput{
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.highlight{
+  background: #fff2a8;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px){
+  body{ padding-top: 118px; }
+  .container{ padding: 14px; margin: 12px 8px 36px; }
+}
 </style>
 </head>
 
@@ -207,494 +389,633 @@ textarea{
 <!-- ===== FIXED HEADER ===== -->
 <div id="examHeader">
   <div class="headerRow">
-    <h2>LỚP ANH THẦY KẾT - THI THỬ THPTQG 2026 - ĐỀ 01 - Phú Thọ</h2>
-    <div id="timer">Time: 50:00</div>
+    <h2>🍎 LỚP ANH THẦY KẾT - THI THỬ THPTQG 2026 - ĐỀ 01 - Phú Thọ 🌿</h2>
+    <div id="timer">⏱️ Time: 50:00</div>
   </div>
-
   <div id="progressWrap">
-    <div id="progressBar">0%</div>
+    <div id="progressBar">0 / 45</div>
   </div>
 </div>
-
-
 
 <!-- ===== MAIN CONTENT ===== -->
 <div class="container">
+  <div class="bannerRibbon">
+    🧺 Chào mừng các em đến với bài kiểm tra! Hãy chọn <b>Họ và Tên</b> (hoặc tự nhập nếu chưa có tên), chọn <b>Lớp</b>, hoàn thành bài thi và nhấn <b>Submit</b>. 🌻
+  </div>
 
-<div id="part1" class="part"><h3>SECTION 1 - Utterance Ordering: Mark the letter A, B, C or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following items</h3></div>
-<div id="part2" class="part"><h3>SECTION 2 - Cloze Passage: Read the following texts and mark the letter A, B, C or D to indicate the option that best fits each of the numbered blanks for each text</h3></div>
-<div id="part3" class="part"><h3>SECTION 3 - Reading comprehension: Read the passages and mark the letter A, B, C or D to indicate the best answer to each of the following questions for each passage</h3></div>
+  <!-- THÔNG TIN THÍ SINH & MÃ ĐỀ -->
+  <div class="studentBox">
+    <div>
+      <label for="studentName">👤 Họ và Tên *</label>
+      <select id="studentName">
+        <option value="">-- Chọn họ và tên --</option>
+        <option value="__OTHER__">✍️ Khác (Tự nhập họ và tên)</option>
+      </select>
+      <div id="customNameWrap">
+        <input type="text" id="customStudentName" placeholder="Nhập họ và tên của bạn..." />
+      </div>
+    </div>
+    <div>
+      <label for="studentClass">🏫 Lớp *</label>
+      <select id="studentClass">
+        <option value="">-- Chọn lớp --</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12A">12A</option>
+        <option value="12B">12B</option>
+        <option value="12C">12C</option>
+        <option value="TOEIC">TOEIC</option>
+        <option value="IELTS">IELTS</option>
+        <option value="AVGT">AVGT</option>
+      </select>
+    </div>
+    <div>
+      <label for="examCodeInput">🏷️ Mã đề</label>
+      <input type="text" id="examCodeInput" readonly />
+    </div>
+  </div>
 
-<button id="submitBtn">Submit</button>
-<button id="exportPdfBtn">Export PDF</button>
+  <div id="part1" class="part">
+    <h3>🍏 SECTION 1 - Utterance Ordering: Mark the letter A, B, C or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following items</h3>
+  </div>
 
-<div id="noteAreaBox">
-  <h3>Ghi chú của thí sinh:</h3>
-  <textarea id="noteArea" placeholder="..."></textarea>
-</div>
+  <div id="part2" class="part">
+    <h3>🌿 SECTION 2 - Cloze Passage: Read the following texts and mark the letter A, B, C or D to indicate the option that best fits each of the numbered blanks for each text</h3>
+  </div>
 
+  <div id="part3" class="part">
+    <h3>🌻 SECTION 3 - Reading Comprehension: Read the passages and mark the letter A, B, C or D to indicate the best answer to each of the following questions for each passage</h3>
+  </div>
 
+  <div id="part4" class="part">
+    <h3>🍎 SECTION 4 - Tự luận (Không chấm điểm tự động - GV chấm tay, chỉ hiện đáp án đối chiếu sau khi nộp)</h3>
+    <p><em>Rewrite each of the following sentences so that it has the same meaning as the original one, beginning with the given words.</em></p>
+  </div>
 
-<div id="resultBox">
-  <h2 id="score"></h2>
-  <textarea id="explainArea"></textarea>
-</div>
+  <div class="btnRow">
+    <button id="submitBtn">🍎 Submit Nộp bài</button>
+    <button id="exportPdfBtn">📄 Export PDF</button>
+  </div>
 
+  <div id="noteAreaBox">
+    <h3>🧺 Ghi chú của thí sinh:</h3>
+    <textarea id="noteArea" placeholder="Ghi chú nháp (nếu có)..."></textarea>
+  </div>
+
+  <div id="resultBox">
+    <h2 id="score"></h2>
+    <div id="timeSummary"></div>
+    <div id="saveStatus"></div>
+    <div id="reviewList"></div>
+    <h3>Giải thích / Tổng hợp bài làm:</h3>
+    <textarea id="explainArea" readonly></textarea>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+// ================= CẤU HÌNH ĐỀ & GOOGLE DRIVE EXCEL =================
+const EXAM_CODE = "01T1"; // Đổi mã đề theo từng đề tại đây
+const TOTAL_TIME_SECONDS = 50 * 60; // 50 phút
+const APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
+const STUDENT_NAMES = [
+  "Hoài An", "Trường Nhật", "Minh Tâm", "Huỳnh Hồ Nguyên Khang",
+  "Lê Trương Hồng Đăng (Bưởi)", "Nguyễn Tấn Hoàng Minh", "Lê Bảo Uyên",
+  "Sử Phương Uyên", "Ngọc", "Nhi", "Nguyễn Hoàng Bảo Nguyên",
+  "Nguyễn Quốc Long", "Nguyễn Hữu Gia Huy", "Huỳnh Phạm Gia Huy",
+  "Phan Văn Hoàng Lâm", "Trần Bảo Uyên", "Hà Thúc Trường Sơn",
+  "Phan Thanh Phát", "Hà Bình Anh", "Vũ Xuân Gia Bảo", "Võ Bảo Gia",
+  "Nguyễn Trần Ngọc Hân", "Thân Võ Anh Khôi", "Sử Duy Tâm",
+  "Phan Nguyên Khánh", "Nguyễn Ngọc Hà Thy", "Hoàng Vũ Bảo Ngọc",
+  "Nguyễn Bảo Châu", "Võ Thuỳ Bình Nguyên", "Hoàng Việt Hưng",
+  "Hoàng Gia Bảo", "Hồ Trọng Tân Tài", "Lê Văn Tuấn Anh",
+  "Phạm Minh Tuấn", "Võ Xuân Lộc", "Mai Ngọc Hân", "Trần Minh Hoàng",
+  "Đoàn Minh Phát", "Lâm Thảo Nhung", "Phạm Thị Diệu", "Lê Quỳnh Như",
+  "Huỳnh Ngọc Hưng", "Nguyễn Viết Thiện", "Võ Lê Tố Trinh",
+  "Như Quỳnh", "Thành Sơn"
+];
 
-// ---------------- DATA ----------------
-// ---------- PART 1 ----------
+document.getElementById("examCodeInput").value = EXAM_CODE;
+const nameSelect = document.getElementById("studentName");
+const customNameWrap = document.getElementById("customNameWrap");
+const customNameInput = document.getElementById("customStudentName");
+
+STUDENT_NAMES.forEach(n => {
+  const opt = document.createElement("option");
+  opt.value = n;
+  opt.textContent = n;
+  nameSelect.appendChild(opt);
+});
+
+nameSelect.addEventListener("change", () => {
+  if (nameSelect.value === "__OTHER__") {
+    customNameWrap.style.display = "block";
+    customNameInput.focus();
+  } else {
+    customNameWrap.style.display = "none";
+    customNameInput.value = "";
+  }
+});
+
+// ---------------- FULL EXAM DATA ----------------
 const part1 = [
-{
-q:"Question 1",
-passage:`a. Susan: I've heard about it, but I'm not sure yet.<br>
+  {
+    q: "Question 1",
+    passage: `a. Susan: I've heard about it, but I'm not sure yet.<br>
 b. Brian: It's a great way to gain experience and help the community.<br>
 c. Susan: That sounds interesting. What kind of work do they do?<br>
 d. Brian: Mostly teaching kids and organizing weekend activities.<br>
 e. Brian: Are you going to join the volunteering project this summer?`,
-choices:["A. c - e - d - b - a","B. e - b - a - d - c","C. d - b - a - e - c","D. e - a - b - c - d"],
-key:"p1-1"
-},
-
-{
-q:"Question 2",
-passage:`Dear Tom,<br>
+    choices: ["A. c - e - d - b - a", "B. e - b - a - d - c", "C. d - b - a - e - c", "D. e - a - b - c - d"],
+    key: "p1-1"
+  },
+  {
+    q: "Question 2",
+    passage: `Dear Tom,<br>
 a. Since you helped me before, I want to help you with your challenge.<br>
 b. Although the path was hard, I kept walking until I reached the top.<br>
 c. While big problems feel scary, we can solve them when we try each day.<br>
 d. When I climbed the small mountain, I felt very happy because I did it!<br>
 e. If you try again tomorrow, you will feel better than today.<br>
 Your friend,<br>John`,
-choices:["A. b-a-d-e-c","B. e-a-c-b-d","C. d-b-e-a-c","D. a-d-e-b-c"],
-key:"p1-2"
-},
-
-{
-q:"Question 3",
-passage:`a. Sarah: Hi, Ben! It's been ages since we last caught up. You look great!<br>
+    choices: ["A. b-a-d-e-c", "B. e-a-c-b-d", "C. d-b-e-a-c", "D. a-d-e-b-c"],
+    key: "p1-2"
+  },
+  {
+    q: "Question 3",
+    passage: `a. Sarah: Hi, Ben! It's been ages since we last caught up. You look great!<br>
 b. Sarah: Yes, I have! I started running every morning and switched to a healthier diet.<br>
 c. Ben: Hi, Sarah! Thank you. You're looking fantastic, too. Have you been working out?`,
-choices:["A. c-b-a","B. a-c-b","C. c-a-b","D. b-c-a"],
-key:"p1-3"
-},
-
-{
-q:"Question 4",
-passage:`a. For example, behaviors that are acceptable in one culture, such as direct eye contact, may be considered impolite in another.<br>
+    choices: ["A. c-b-a", "B. a-c-b", "C. c-a-b", "D. b-c-a"],
+    key: "p1-3"
+  },
+  {
+    q: "Question 4",
+    passage: `a. For example, behaviors that are acceptable in one culture, such as direct eye contact, may be considered impolite in another.<br>
 b. At first, people may feel excited about exploring a new culture, but this initial enthusiasm often fades as they begin to notice differences in language, customs, and social norms.<br>
 c. Culture shock, which occurs when individuals struggle to adapt to a foreign culture, is a common experience for travelers and expatriates.<br>
 d. This period of adjustment can be challenging, but it ultimately helps individuals develop a deeper understanding of and respect for cultural diversity.<br>
 e. Such differences can lead to feelings of frustration, confusion, or even isolation for newcomers.`,
-choices:["A. c-b-e-a-d","B. c-a-e-b-d","C. c-e-a-b-d","D. c-b-a-e-d"],
-key:"p1-4"
-},
-
-{
-q:"Question 5",
-passage:`a. In addition, adhering to a balanced diet rich in nutrients and engaging in regular physical activity have been proven to significantly enhance one's overall well-being and resilience.<br>
+    choices: ["A. c-b-e-a-d", "B. c-a-e-b-d", "C. c-e-a-b-d", "D. c-b-a-e-d"],
+    key: "p1-4"
+  },
+  {
+    q: "Question 5",
+    passage: `a. In addition, adhering to a balanced diet rich in nutrients and engaging in regular physical activity have been proven to significantly enhance one's overall well-being and resilience.<br>
 b. As a result, maintaining an optimistic outlook, even during challenging circumstances, is considered essential to living a happier and more fulfilling life.<br>
 c. Recent scientific studies have consistently indicated that optimism not only improves mental health but can also positively impact physical health outcomes.<br>
 d. For example, individuals who demonstrate optimism are often observed to recover faster from illnesses and injuries compared to their more pessimistic counterparts.<br>
 e. In summary, integrating optimism with healthy lifestyle practices, including proper nutrition and consistent exercise routines, can greatly improve both mental and physical health.`,
-choices:["A. c-d-a-b-e","B. b-c-a-d-e","C. c-d-b-a-e","D. d-c-b-a-e"],
-key:"p1-5"
-}
+    choices: ["A. c-d-a-b-e", "B. b-c-a-d-e", "C. c-d-b-a-e", "D. d-c-b-a-e"],
+    key: "p1-5"
+  }
 ];
 
-// ---------- PART 2 ----------
 const part2 = [
-{
-passage:`<b>Cloze Passage 1: VINFAST: VIETNAMESE AUTOMAKER’S GLOBAL AMBITION</b>: 
+  {
+    passage: `<b>Cloze Passage 1: VINFAST: VIETNAMESE AUTOMAKER’S GLOBAL AMBITION</b>:
 In the competitive automotive industry, VinFast (6) ______ significant financial resources to develop its electric vehicle technology. The company intended to establish (7) ______ opportunities and become a leading manufacturer in global markets. VinFast has tried to deal (8) ______ a lack of consumer familiarity with its products. (9) ______ the company invested heavily in research and development, it still needed to prove its credibility compared to other (10) ______ in the market. VinFast aimed to take (11) ______ advantage of its technological innovations. However, this required not just partial efforts but a commitment to maximizing every opportunity to compete with established global brands.`,
-questions:[
-{q:"6", options:["invested", "saved", "borrowed", "wasted"], key:"p2-1-6"},
-{q:"7", options:["much", "every", "many", "little"], key:"p2-1-7"},
-{q:"8", options:["in", "of", "at", "with"], key:"p2-1-8"},
-{q:"9", options:["While", "However", "Although", "Because"], key:"p2-1-9"},
-{q:"10", options:["vehicle makers electric", "makers vehicle electric", "electric vehicle makers", "makers electric vehicle"], key:"p2-1-10"},
-{q:"11", options:["complete", "total", "full", "whole"], key:"p2-1-11"}
-]
-},
-{
-passage:`<b>Cloze Passage 2: EMBRACING DIGITAL TRANSFORMATION IN HIGHER EDUCATION</b>: 
+    questions: [
+      { q: "6", options: ["invested", "saved", "borrowed", "wasted"], key: "p2-1-6" },
+      { q: "7", options: ["much", "every", "many", "little"], key: "p2-1-7" },
+      { q: "8", options: ["in", "of", "at", "with"], key: "p2-1-8" },
+      { q: "9", options: ["While", "However", "Although", "Because"], key: "p2-1-9" },
+      { q: "10", options: ["vehicle makers electric", "makers vehicle electric", "electric vehicle makers", "makers electric vehicle"], key: "p2-1-10" },
+      { q: "11", options: ["complete", "total", "full", "whole"], key: "p2-1-11" }
+    ]
+  },
+  {
+    passage: `<b>Cloze Passage 2: EMBRACING DIGITAL TRANSFORMATION IN HIGHER EDUCATION</b>:
 The Global Education Summit 2025, scheduled for November at the National Convention Center, will address the urgent need for pedagogical reforms. The summit will highlight digital platforms (12) ______ have revolutionized the way students access academic resources. This transition is expected to benefit (13) ______ universities that are striving to integrate AI-driven tools into their curricula.
 Educators will be encouraged to explore a vast (14) ______ of instructional strategies, from flipped classrooms to blended learning models. The keynote speech (15) ______ by Professor Elena Vance will analyze the psychological impacts of remote learning on student engagement.
 This event is a golden opportunity for academics, school administrators, and tech developers to exchange ideas and foster (16) ______. We strongly advise interested parties to (17) ______ the workshops in advance to guarantee participation in these high-demand sessions.
 
 For more information, please visit https://edusummit2025.edu.`,
-questions:[
-{q:"12", options:["whom", "whose", "who", "which"], key:"p2-2-12"},
-{q:"13", options:["initial", "superior", "primary", "leading"], key:"p2-2-13"},
-{q:"14", options:["deal", "number", "amount", "level"], key:"p2-2-14"},
-{q:"15", options:["delivering", "delivers", "is delivered", "delivered"], key:"p2-2-15"},
-{q:"16", options:["innovatively", "innovation", "innovate", "innovative"], key:"p2-2-16"},
-{q:"17", options:["register for", "account for", "apply for", "look for"], key:"p2-2-17"}
-]
-}, 
-
-{
-passage:`<b>Cloze Passage 3: REGENERATIVE AGRICULTURE AND ECO-SYSTEM RESTORATION</b>: 
+    questions: [
+      { q: "12", options: ["whom", "whose", "who", "which"], key: "p2-2-12" },
+      { q: "13", options: ["initial", "superior", "primary", "leading"], key: "p2-2-13" },
+      { q: "14", options: ["deal", "number", "amount", "level"], key: "p2-2-14" },
+      { q: "15", options: ["delivering", "delivers", "is delivered", "delivered"], key: "p2-2-15" },
+      { q: "16", options: ["innovatively", "innovation", "innovate", "innovative"], key: "p2-2-16" },
+      { q: "17", options: ["register for", "account for", "apply for", "look for"], key: "p2-2-17" }
+    ]
+  },
+  {
+    passage: `<b>Cloze Passage 3: REGENERATIVE AGRICULTURE AND ECO-SYSTEM RESTORATION</b>:
 The global movement toward regenerative agriculture is a big change in how we take care of our natural environment. This farming method focuses on enhancing soil health and promoting biodiversity, (18) __________. When farmers eliminate their reliance on chemical fertilizers, they can help the soil take in more carbon, which is crucial for mitigating the adverse effects of climate change.
 However, starting these greener farming methods is often hard because of money problems. Small farmers, who have to pay high costs and get very little help from the government, (19) _________ rather than adopting long-term sustainable models. This economic pressure prevents many farmers from making the essential transition to organic methods. (20) _________. If governments don’t give more financial support, the gap between environmental goals and farming reality will continue to widen.
 Furthermore, success in nature restoration depends on a mix of local knowledge, community engagement, and (21) _________. These elements must work together to ensure conservation efforts are effective and fit the local culture. While some regions have witnessed a great recovery of native flora, others still struggle with land quality. (22) _________, particularly when local communities are empowered to manage their own resources through innovative land-use agreements.`,
-questions:[
-{q:"18", options:["where these practices are considered essential for agricultural results", "these methods ensure food output rather than global food security", "every method improves food output but is not essential for global security", "all of which are considered essential for global food security"], key:"p2-3-18"},
-{q:"19", options:["traditional habits are frequently maintained by farmers to maximize profits.", "has frequently kept traditional habits despite environmental concerns", "frequently maintaining traditional habits to maximize profits for local residents and authority", "frequently choose to maintain traditional habits despite negative environmental impact"], key:"p2-3-19"},
-{q:"20", options:["Insufficient funding remains a major barrier to achieving system changes", "Adequate funding still serves as a significant barrier to genuine system changes", "Minimal funding effectively eliminates every barrier to system changes", "Abundant funding provides a temporary barrier for agricultural system changes"], key:"p2-3-20"},
-{q:"21", options:["on account of using modern technology to monitor and check the health of ecosystems carefully", "thanks to applying modern technological solutions for environmental monitoring and resource integration", "the use of modern technology that can harm traditional farming practices in many ways", "the integration of modern technology that can enhance monitoring and resource management"], key:"p2-3-21"},
-{q:"22", options:["Indeed, promising outcomes emerge in areas where scientific research is combined with indigenous practices", "Similarly, negative outcomes always emerge when scientific research ignores indigenous knowledge completely", "By contrast, promising outcomes emerge where indigenous practices replace scientific research entirely", "Financial obstacles prevent a wide range of positive outcomes despite scientific research and local efforts, for example"], key:"p2-3-22"}
-]
-},   
-  
+    questions: [
+      { q: "18", options: ["where these practices are considered essential for agricultural results", "these methods ensure food output rather than global food security", "every method improves food output but is not essential for global security", "all of which are considered essential for global food security"], key: "p2-3-18" },
+      { q: "19", options: ["traditional habits are frequently maintained by farmers to maximize profits.", "has frequently kept traditional habits despite environmental concerns", "frequently maintaining traditional habits to maximize profits for local residents and authority", "frequently choose to maintain traditional habits despite negative environmental impact"], key: "p2-3-19" },
+      { q: "20", options: ["Insufficient funding remains a major barrier to achieving system changes", "Adequate funding still serves as a significant barrier to genuine system changes", "Minimal funding effectively eliminates every barrier to system changes", "Abundant funding provides a temporary barrier for agricultural system changes"], key: "p2-3-20" },
+      { q: "21", options: ["on account of using modern technology to monitor and check the health of ecosystems carefully", "thanks to applying modern technological solutions for environmental monitoring and resource integration", "the use of modern technology that can harm traditional farming practices in many ways", "the integration of modern technology that can enhance monitoring and resource management"], key: "p2-3-21" },
+      { q: "22", options: ["Indeed, promising outcomes emerge in areas where scientific research is combined with indigenous practices", "Similarly, negative outcomes always emerge when scientific research ignores indigenous knowledge completely", "By contrast, promising outcomes emerge where indigenous practices replace scientific research entirely", "Financial obstacles prevent a wide range of positive outcomes despite scientific research and local efforts, for example"], key: "p2-3-22" }
+    ]
+  }
 ];
 
-// ---------- PART 3 ----------
 const part3 = [
-{
-passage:`<b>Reading comprehension 1</b>: 
-In the <b><u>scorching</b></u> heat of Mandalay, hundreds of patients – from infants to the elderly and Buddhist monks – are lying on hospital beds in an outdoor car park. The people in the city are very worried and waiting for more shaking.
+  {
+    passage: `<b>Reading comprehension 1</b>:
+In the <b><u>scorching</u></b> heat of Mandalay, hundreds of patients – from infants to the elderly and Buddhist monks – are lying on hospital beds in an outdoor car park. The people in the city are very worried and waiting for more shaking.
 
-Despite having approximately 1,000 beds, Mandalay General Hospital has relocated most patients outdoors after a catastrophic earthquake. The 7.7-magnitude tremor on March 28, accompanied by numerous aftershocks, has forced authorities to keep patients outside to prevent potential injuries from collapsing structures. <b><u>The situation is far from ideal for anyone here at the hospital.</b></u> “We’re doing everything possible under these circumstances.”, an anonymous medical worker explained to AFP.
+Despite having approximately 1,000 beds, Mandalay General Hospital has relocated most patients outdoors after a catastrophic earthquake. The 7.7-magnitude tremor on March 28, accompanied by numerous aftershocks, has forced authorities to keep patients outside to prevent potential injuries from collapsing structures. <b><u>The situation is far from ideal for anyone here at the hospital.</u></b> “We’re doing everything possible under these circumstances.”, an anonymous medical worker explained to AFP.
 
-With temperatures reaching 39 degrees Celsius, patients found shelter beneath makeshift tarpaulin covers erected to protect <b><u>them</b></u> from the intense sun. Family members held their relatives’ hands, offering reassurance, while others used bamboo fans to provide relief. Young children with injuries cried, and a wounded monk lay connected to an intravenous drip.
+With temperatures reaching 39 degrees Celsius, patients found shelter beneath makeshift tarpaulin covers erected to protect <b><u>them</u></b> from the intense sun. Family members held their relatives’ hands, offering reassurance, while others used bamboo fans to provide relief. Young children with injuries cried, and a wounded monk lay connected to an intravenous drip.
 
-Medical staff are equally affected by the crisis. During brief breaks from their <b><u>grueling</b></u> work schedules, healthcare workers sat on the ground, attempting to regain their strength. While the hospital structure appeared intact, only critical care patients and attending physicians stayed indoors. Everyone else crowded together under the tarpaulin or found shelter in a nearby area with a metal roof.`,
-questions:[
-{q:"23: The word <b>“scorching”</b> in paragraph 1 could be replaced by ______.", options:["cool", "boiling", "freezing", "mild"], key:"p3-1-23"},
-{q:"24: Which of the following best paraphrases the underlined sentence in paragraph 2?", options:["Everything at this healthcare center is completely unacceptable and intolerable for every single person.", "The current conditions at the medical facility are extremely challenging for all people present.", "The environment in the outdoor area remains quite uncomfortable for patients and their families.", "The present circumstances at Mandalay hospital are somewhat difficult for most individuals there."], key:"p3-2-24"},
-{q:"25: The word <b>“them”</b> in paragraph 3 refers to ______.", options:["tarpaulin covers", "patients", "family members", "temperatures"], key:"p3-2-25"},
-{q:"26: The word <b>“grueling”</b> in paragraph 4 is OPPOSITE in meaning to ______.", options:["effortless", "exhausting", "tiring", "demanding"], key:"p3-2-26"},
-{q:"27: In paragraph 4, which group of people is NOT mentioned as being present at the hospital during the crisis?", options:["medical staff", "critical care patients", "family members", "attending physicians"], key:"p3-2-27"},
-{q:"28: According to the passage, which of the following is TRUE?", options:["The hospital’s 1,000-bed capacity was adequate to accommodate all patients indoors during the crisis.", "Authorities moved patients outside primarily because of the extreme heat reaching 39 degrees Celsius.", "The hospital building suffered severe structural damage requiring complete evacuation of the facility.", "The 7.7-magnitude earthquake on March 28 killed over 2,000 people in Myanmar and Thailand."], key:"p3-2-28"},
-{q:"29: In which paragraph does the writer describe how medical staff coped during breaks?", options:["Paragraph 1", "Paragraph 4", "Paragraph 2", "Paragraph 3"], key:"p3-2-29"},
-{q:"30: In which paragraph does the writer mention the protective measures taken against the sun?", options:["Paragraph 3", "Paragraph 1", "Paragraph 4", "Paragraph 2"], key:"p3-2-30"}
-]
-},
+Medical staff are equally affected by the crisis. During brief breaks from their <b><u>grueling</u></b> work schedules, healthcare workers sat on the ground, attempting to regain their strength. While the hospital structure appeared intact, only critical care patients and attending physicians stayed indoors. Everyone else crowded together under the tarpaulin or found shelter in a nearby area with a metal roof.`,
+    questions: [
+      { q: "23: The word <b>“scorching”</b> in paragraph 1 could be replaced by ______.", options: ["cool", "boiling", "freezing", "mild"], key: "p3-1-23" },
+      { q: "24: Which of the following best paraphrases the underlined sentence in paragraph 2?", options: ["Everything at this healthcare center is completely unacceptable and intolerable for every single person.", "The current conditions at the medical facility are extremely challenging for all people present.", "The environment in the outdoor area remains quite uncomfortable for patients and their families.", "The present circumstances at Mandalay hospital are somewhat difficult for most individuals there."], key: "p3-2-24" },
+      { q: "25: The word <b>“them”</b> in paragraph 3 refers to ______.", options: ["tarpaulin covers", "patients", "family members", "temperatures"], key: "p3-2-25" },
+      { q: "26: The word <b>“grueling”</b> in paragraph 4 is OPPOSITE in meaning to ______.", options: ["effortless", "exhausting", "tiring", "demanding"], key: "p3-2-26" },
+      { q: "27: In paragraph 4, which group of people is NOT mentioned as being present at the hospital during the crisis?", options: ["medical staff", "critical care patients", "family members", "attending physicians"], key: "p3-2-27" },
+      { q: "28: According to the passage, which of the following is TRUE?", options: ["The hospital’s 1,000-bed capacity was adequate to accommodate all patients indoors during the crisis.", "Authorities moved patients outside primarily because of the extreme heat reaching 39 degrees Celsius.", "The hospital building suffered severe structural damage requiring complete evacuation of the facility.", "The 7.7-magnitude earthquake on March 28 killed over 2,000 people in Myanmar and Thailand."], key: "p3-2-28" },
+      { q: "29: In which paragraph does the writer describe how medical staff coped during breaks?", options: ["Paragraph 1", "Paragraph 4", "Paragraph 2", "Paragraph 3"], key: "p3-2-29" },
+      { q: "30: In which paragraph does the writer mention the protective measures taken against the sun?", options: ["Paragraph 3", "Paragraph 1", "Paragraph 4", "Paragraph 2"], key: "p3-2-30" }
+    ]
+  },
+  {
+    passage: `<b>Reading comprehension 2</b>:
+For decades, the SAT has functioned as a main door to higher education in the United States, shaping admissions outcomes and perceptions of academic potential. Originally conceived to measure ability, the test once symbolized fair opportunity. Yet, in recent years, its fairness and relevance have come under examination, prompting debate about whether standardized testing can represent the complex intelligence of contemporary learners. <b>[I]</b> As education evolves, the SAT finds <b><u>itself</u></b> caught between tradition and the demand for comprehensive methods of student readiness.
 
-{
-passage:`<b>Reading comprehension 2</b>: 
-For decades, the SAT has functioned as a main door to higher education in the United States, shaping admissions outcomes and perceptions of academic potential. Originally conceived to measure ability, the test once symbolized fair opportunity. Yet, in recent years, its fairness and relevance have come under examination, prompting debate about whether standardized testing can represent the complex intelligence of contemporary learners. <b>[I]</b> As education evolves, the SAT finds <b><u>itself</b></u> caught between tradition and the demand for comprehensive methods of student readiness.
+The College Board's decision to transition the SAT to a fully digital format marks a significant turning point. The new SAT, shorter in duration and adaptive in structure, seeks to evaluate reasoning skills with precision and accessibility. Students now complete the exam on laptops or tablets, receiving results within days rather than weeks. <b>[II]</b> This digital transformation extends beyond logistical convenience; it mirrors the broader <b><u>reconfiguration</u></b> of education in the post-pandemic era, where technology has become inseparable from learning and assessment. Still, one question remains: can an algorithm truly capture the depth of critical thinking?
 
-The College Board's decision to transition the SAT to a fully digital format marks a significant turning point. The new SAT, shorter in duration and adaptive in structure, seeks to evaluate reasoning skills with precision and accessibility. Students now complete the exam on laptops or tablets, receiving results within days rather than weeks. <b>[II]</b> This digital transformation extends beyond logistical convenience; it mirrors the broader <b><u>reconfiguration</b></u> of education in the post-pandemic era, where technology has become inseparable from learning and assessment. Still, one question remains: can an algorithm truly capture the depth of critical thinking?
+Equity remains the SAT's most persistent challenge. Critics argue that the exam continues economic and social inequalities, as students from affluent backgrounds often have access to private tutoring and extensive preparation programs that enhance their scores. By contrast, students from under-resourced communities frequently lack comparable tools support. Although the College Board has expanded fee waivers and developed free online practice tools through initiatives such as its partnership with Khan Academy, these measures only partially reduce systematic unfairness. <b>[III]</b> The test operates within a system where the playing field is far from level, and genuine potential may be obscured by unequal access to educational resources.
 
-Equity remains the SAT's most persistent challenge. Critics argue that the exam continues economic and social inequalities, as students from affluent backgrounds often have access to private tutoring and extensive preparation programs that enhance their scores. By contrast, students from under-resourced communities frequently lack comparable tools support. Although the College Board has expanded fee waivers and developed free online practice tools through initiatives [III] as its partnership with Khan Academy, these measures only partially reduce systematic unfairness. <b>[III]</b> The test operates within a system where the playing field is far from level, and genuine potential may be obscured by unequal access to educational resources.
-
-As an increasing number of universities adopt test-optional or test-blind admissions policies, the SAT faces a critical turning point. Proponents argue that standardized assessments remain necessary for maintaining objectivity, particularly amid grade inflation and different curricular standards across schools. <b>[IV]</b> The future of academic evaluation may thus lie in balance — where quantitative measures coexist with comprehensive approaches that value creativity, resilience, and lived experience alongside intellectual performance. <b><u>Whether the SAT endures or diminishes in influence, one principle remains clear: education must evolve not to measure conformity, but to open doors to possibility.</b></u>`,
-questions:[
-{q:"31: The word <b>“itself”</b> in paragraph 1 refers to ______.", options:["tradition", "education", "the SAT", "the demand"], key:"p3-2-31"},
-{q:"32: Which of the following is NOT mentioned as a characteristic of the new digital SAT?", options:["It provides results within a few days.", "It is shorter in duration.", "It is completed on electronic devices.", "It includes a mandatory essay section."], key:"p3-2-32"},
-{q:"33: Which of the following best summarises paragraph 3?", options:["The SAT’s historical role as a symbol of fair opportunity is being challenged by its shift to a digital format.", "The SAT’s evolution is primarily driven by the need to balance tradition with comprehensive methods of student potential.", "The SAT, once a respected measure of ability, is now facing scrutiny regarding its fairness and ability to assess modern learners.", "Debates about the SAT’s relevance have led to calls for traditional methods of evaluating student readiness."], key:"p3-2-33"},
-{q:"34: The word <b>“reconfiguration”</b> in paragraph 2 is CLOSEST in meaning to ______.", options:["stability", "reorganization", "removal", "reduction"], key:"p3-2-34"},
-{q:"35: According to paragraph 2, what specific changes have been made to the new SAT?", options:["The exam now focuses on memorization rather than evaluating students’ reasoning skills.", "The exam provides results in weeks instead of days for all digital participants.", "The exam now requires less time and employs a personalized format tailored to test-takers.", "The exam is much longer and requires students to use paper-based answer sheets."], key:"p3-2-35"},
-{q:"36: Which of the following best paraphrases the underlined sentence in paragraph 4?", options:["Education will only truly evolve if it focuses on standardizing learning outcomes to open more doors for students.", "For education to progress, it must prioritize the measurement of students’ ability to conform over their potential for innovation.", "Education’s primary goal should be to ensure students adhere to established norms rather than explore new avenues.", "The purpose of education is to adapt and create opportunities, not merely to assess how well individuals fit predefined standards."], key:"p3-2-36"},
-{q:"37: What can be inferred from the passage?", options:["The SAT is no longer administered or required by most higher education institutions.", "Grade inflation and curricular variation have no effect on university admission outcomes.", "Standardized tests alone may not fully capture students’ intellectual potential.", "Using digital technology automatically enhances adolescents’ critical thinking abilities."], key:"p3-2-37"},
-{q:"38: The mention of <b>“grade inflation and different curricular standards across schools”</b> in paragraph 4 serves to ______.", options:["explain why standardized tests are considered necessary by some for objectivity", "advocate for a universal curriculum to ensure fairness in grading", "criticize the declining academic standards in modern high schools", "illustrate the challenges faced by students in diverse educational systems"], key:"p3-2-38"},
-{q:"39: Where in the passage does the following sentence best fit? <b>“Opponents, however, maintain that human potential cannot be reduced to a numerical value.”</b>", options:["[I]", "[II]", "[III]", "[IV]"], key:"p3-2-39"},
-{q:"40: Which of the following best summarises the main idea of the passage?", options:["The primary challenge for the SAT is adapting its assessment methods to accurately measure critical thinking skills in an increasingly digital learning environment.", "The SAT’s transition to a digital format has successfully resolved its long-standing issues concerning fairness and relevance in higher education.", "Despite its historical role, the SAT is currently undergoing significant scrutiny regarding its fairness and relevance amid shifts toward more comprehensive evaluation methods in higher education.", "The College Board’s efforts to provide equitable access to SAT preparation have largely mitigated the socioeconomic disparities associated with the exam."], key:"p3-2-40"}
-]
-}
+As an increasing number of universities adopt test-optional or test-blind admissions policies, the SAT faces a critical turning point. Proponents argue that standardized assessments remain necessary for maintaining objectivity, particularly amid grade inflation and different curricular standards across schools. <b>[IV]</b> The future of academic evaluation may thus lie in balance — where quantitative measures coexist with comprehensive approaches that value creativity, resilience, and lived experience alongside intellectual performance. <b><u>Whether the SAT endures or diminishes in influence, one principle remains clear: education must evolve not to measure conformity, but to open doors to possibility.</u></b>`,
+    questions: [
+      { q: "31: The word <b>“itself”</b> in paragraph 1 refers to ______.", options: ["tradition", "education", "the SAT", "the demand"], key: "p3-2-31" },
+      { q: "32: Which of the following is NOT mentioned as a characteristic of the new digital SAT?", options: ["It provides results within a few days.", "It is shorter in duration.", "It is completed on electronic devices.", "It includes a mandatory essay section."], key: "p3-2-32" },
+      { q: "33: Which of the following best summarises paragraph 3?", options: ["The SAT’s historical role as a symbol of fair opportunity is being challenged by its shift to a digital format.", "The SAT’s evolution is primarily driven by the need to balance tradition with comprehensive methods of student potential.", "The SAT, once a respected measure of ability, is now facing scrutiny regarding its fairness and ability to assess modern learners.", "Debates about the SAT’s relevance have led to calls for traditional methods of evaluating student readiness."], key: "p3-2-33" },
+      { q: "34: The word <b>“reconfiguration”</b> in paragraph 2 is CLOSEST in meaning to ______.", options: ["stability", "reorganization", "removal", "reduction"], key: "p3-2-34" },
+      { q: "35: According to paragraph 2, what specific changes have been made to the new SAT?", options: ["The exam now focuses on memorization rather than evaluating students’ reasoning skills.", "The exam provides results in weeks instead of days for all digital participants.", "The exam now requires less time and employs a personalized format tailored to test-takers.", "The exam is much longer and requires students to use paper-based answer sheets."], key: "p3-2-35" },
+      { q: "36: Which of the following best paraphrases the underlined sentence in paragraph 4?", options: ["Education will only truly evolve if it focuses on standardizing learning outcomes to open more doors for students.", "For education to progress, it must prioritize the measurement of students’ ability to conform over their potential for innovation.", "Education’s primary goal should be to ensure students adhere to established norms rather than explore new avenues.", "The purpose of education is to adapt and create opportunities, not merely to assess how well individuals fit predefined standards."], key: "p3-2-36" },
+      { q: "37: What can be inferred from the passage?", options: ["The SAT is no longer administered or required by most higher education institutions.", "Grade inflation and curricular variation have no effect on university admission outcomes.", "Standardized tests alone may not fully capture students’ intellectual potential.", "Using digital technology automatically enhances adolescents’ critical thinking abilities."], key: "p3-2-37" },
+      { q: "38: The mention of <b>“grade inflation and different curricular standards across schools”</b> in paragraph 4 serves to ______.", options: ["explain why standardized tests are considered necessary by some for objectivity", "advocate for a universal curriculum to ensure fairness in grading", "criticize the declining academic standards in modern high schools", "illustrate the challenges faced by students in diverse educational systems"], key: "p3-2-38" },
+      { q: "39: Where in the passage does the following sentence best fit? <b>“Opponents, however, maintain that human potential cannot be reduced to a numerical value.”</b>", options: ["[I]", "[II]", "[III]", "[IV]"], key: "p3-2-39" },
+      { q: "40: Which of the following best summarises the main idea of the passage?", options: ["The primary challenge for the SAT is adapting its assessment methods to accurately measure critical thinking skills in an increasingly digital learning environment.", "The SAT’s transition to a digital format has successfully resolved its long-standing issues concerning fairness and relevance in higher education.", "Despite its historical role, the SAT is currently undergoing significant scrutiny regarding its fairness and relevance amid shifts toward more comprehensive evaluation methods in higher education.", "The College Board’s efforts to provide equitable access to SAT preparation have largely mitigated the socioeconomic disparities associated with the exam."], key: "p3-2-40" }
+    ]
+  }
 ];
 
-const answerKey={
-  "p1-1":"A",
-  "p1-2":"A",
-  "p1-3":"A",
-  "p1-4":"A",
-  "p1-5":"A",
-  "p2-1-6":"C",
-  "p2-1-7":"C",
-  "p2-1-8":"C",
-  "p2-1-9":"C",
-  "p2-1-10":"C",
-  "p2-1-11":"C",
-  "p2-2-12":"B",
-  "p2-2-13":"B",
-  "p2-2-14":"B",
-  "p2-2-15":"B",
-  "p2-2-16":"B",
-  "p2-2-17":"B",
-  "p2-3-18":"D",
-  "p2-3-19":"D",
-  "p2-3-20":"D",
-  "p2-3-21":"D",
-  "p2-3-22":"D",
-  "p3-1-23":"A",
-  "p3-1-24":"C",
-  "p3-1-25":"C",
-  "p3-1-26":"C",
-  "p3-1-27":"C",
-  "p3-1-28":"C",
-  "p3-1-29":"C",
-  "p3-1-30":"C",
-  "p3-2-31":"C",
-  "p3-2-32":"C",
-  "p3-2-33":"C",
-  "p3-2-34":"C",
-  "p3-2-35":"C",
-  "p3-2-36":"C",
-  "p3-2-37":"C",
-  "p3-2-38":"C",
-  "p3-2-39":"C",
-  "p3-2-40":"C",
+// PHẦN TỰ LUẬN (KHÔNG CHẤM TỰ ĐỘNG - CHỈ ĐỐI CHIẾU KHI NỘP)
+const part4Essay = [
+  {
+    key: "e-36",
+    q: "Question 36. Nam was riding his bike to school. He saw a car accident.",
+    starter: "While",
+    answerRef: "While Nam was riding his bike to school, he saw a car accident."
+  },
+  {
+    key: "e-37",
+    q: "Question 37. It is two years since we last visited our grandparents in Hue.",
+    starter: "We haven't",
+    answerRef: "We haven't visited our grandparents in Hue for two years."
+  },
+  {
+    key: "e-38",
+    q: "Question 38. Our class collected 50 kilograms of paper for recycling. This made our teacher very proud.",
+    starter: "Our class collected 50 kilograms of paper for recycling,",
+    answerRef: "Our class collected 50 kilograms of paper for recycling, which made our teacher very proud."
+  },
+  {
+    key: "e-39",
+    q: "Question 39. When a city has more cars, its air becomes more polluted.",
+    starter: "The more",
+    answerRef: "The more cars a city has, the more polluted its air becomes."
+  },
+  {
+    key: "e-40",
+    q: "Question 40. Because of her excellent communication skills, Hoa was offered the job.",
+    starter: "Because Hoa",
+    answerRef: "Because Hoa had excellent communication skills, she was offered the job."
+  }
+];
+
+// ĐÁP ÁN TRẮC NGHIỆM (đã rà soát toàn bộ 40 câu theo nội dung đề)
+const answerKey = {
+  "p1-1": "D",   // e - a - b - c - d
+  "p1-2": "C",   // d - b - e - a - c
+  "p1-3": "B",   // a - c - b
+  "p1-4": "A",   // c - b - e - a - d
+  "p1-5": "C",   // c - d - b - a - e
+  "p2-1-6": "A", // invested
+  "p2-1-7": "C", // many
+  "p2-1-8": "D", // deal with
+  "p2-1-9": "C", // Although
+  "p2-1-10": "C",// electric vehicle makers
+  "p2-1-11": "C",// take full advantage of
+  "p2-2-12": "D",// which
+  "p2-2-13": "D",// leading universities
+  "p2-2-14": "B",// a vast number of
+  "p2-2-15": "D",// delivered (rút gọn bị động)
+  "p2-2-16": "B",// foster innovation
+  "p2-2-17": "A",// register for
+  "p2-3-18": "D",// all of which are considered essential for global food security
+  "p2-3-19": "D",// frequently choose to maintain traditional habits despite negative environmental impact
+  "p2-3-20": "A",// Insufficient funding remains a major barrier to achieving system changes
+  "p2-3-21": "D",// the integration of modern technology that can enhance monitoring and resource management
+  "p2-3-22": "A",// Indeed, promising outcomes emerge in areas where scientific research is combined with indigenous practices
+  "p3-1-23": "B",// boiling
+  "p3-2-24": "B",// The current conditions at the medical facility are extremely challenging for all people present.
+  "p3-2-25": "B",// patients
+  "p3-2-26": "A",// effortless
+  "p3-2-27": "C",// family members (không nhắc ở đoạn 4)
+  "p3-2-28": "D",// 7.7-magnitude earthquake on March 28
+  "p3-2-29": "B",// Paragraph 4
+  "p3-2-30": "A",// Paragraph 3
+  "p3-2-31": "C",// the SAT
+  "p3-2-32": "D",// mandatory essay section (NOT mentioned)
+  "p3-2-33": "C",// scrutiny regarding its fairness and ability to assess modern learners
+  "p3-2-34": "B",// reorganization
+  "p3-2-35": "C",// less time and employs a personalized format tailored to test-takers
+  "p3-2-36": "D",// adapt and create opportunities, not merely fit predefined standards
+  "p3-2-37": "C",// Standardized tests alone may not fully capture students’ intellectual potential
+  "p3-2-38": "A",// explain why standardized tests are considered necessary by some for objectivity
+  "p3-2-39": "D",// [IV]
+  "p3-2-40": "C" // scrutiny regarding its fairness and relevance amid shifts toward more comprehensive evaluation methods
 };
 
-const explanationText = `
-Question 1: ...
-Question 2: ...
-PASTE FULL WORD TEXT HERE
-`;
+const explanationText = `Đề đã được tích hợp sẵn đáp án chuẩn 40 câu trắc nghiệm và đáp án đối chiếu cho 5 câu tự luận.
+Giáo viên có thể bổ sung lời giải chi tiết từng câu tại biến explanationText.`;
 
-let studentAnswers={};
-let locked=false;
+const LETTERS = ["A", "B", "C", "D"];
+let studentAnswers = {};
+let essayAnswers = {};
+let locked = false;
 
 // ---------------- RENDER ----------------
 function renderPart1(){
-  let el=document.getElementById("part1");
-  part1.forEach(item=>{
-    let html=`<div class='question'><div>${item.passage}</div><p>${item.q}</p>`;
-    item.choices.forEach(c=>{
-      let val=c[0];
-      let checked=studentAnswers[item.key]===val?"checked":"";
-      html+=`<label><input type='radio' name='${item.key}' value='${val}' ${checked}> ${c}</label><br>`;
+  const el = document.getElementById("part1");
+  part1.forEach(item => {
+    let html = `<div class='question'><div>${item.passage}</div><p><b>${item.q}</b></p>`;
+    item.choices.forEach((c, idx) => {
+      const val = LETTERS[idx];
+      const checked = studentAnswers[item.key] === val ? "checked" : "";
+      html += `<label><input type='radio' name='${item.key}' value='${val}' ${checked}> ${c}</label><br>`;
     });
-    html+="</div>";
-    el.innerHTML+=html;
+    html += "</div>";
+    el.innerHTML += html;
   });
 }
 
-function renderPart2(){
-  let el=document.getElementById("part2");
-  part2.forEach((p,i)=>{
-    if(p.passage){
-      el.innerHTML+=`<div class='passageBox'>${p.passage}</div>`;
-    }
-    let qhtml="<div class='qBox'>";
-    p.questions.forEach(q=>{
-      qhtml+=`<p>Question ${q.q}</p>`;
-      q.options.forEach(o=>{
-        let checked=studentAnswers[q.key]===o?"checked":"";
-        qhtml+=`<label><input type='radio' name='${q.key}' value='${o}' ${checked}> ${o}</label><br>`;
+function renderMcqGroup(containerEl, groupData){
+  groupData.forEach(p => {
+    if(p.passage) containerEl.innerHTML += `<div class='passageBox'>${p.passage}</div>`;
+    let qhtml = "<div class='qBox'>";
+    p.questions.forEach(q => {
+      qhtml += `<p><b>Question ${q.q}</b></p>`;
+      q.options.forEach((o, idx) => {
+        const val = LETTERS[idx];
+        const checked = studentAnswers[q.key] === val ? "checked" : "";
+        qhtml += `<label><input type='radio' name='${q.key}' value='${val}' ${checked}> ${val}. ${o}</label><br>`;
       });
     });
-    qhtml+="</div>";
-    el.innerHTML+=qhtml;
+    qhtml += "</div>";
+    containerEl.innerHTML += qhtml;
   });
 }
 
-function renderPart3(){
-  let el=document.getElementById("part3");
-  part3.forEach(p=>{
-    el.innerHTML+=`<div class='passageBox'>${p.passage}</div>`;
-    let qhtml="<div class='qBox'>";
-    p.questions.forEach(q=>{
-      qhtml+=`<p>Question ${q.q}</p>`;
-      q.options.forEach(o=>{
-        let checked=studentAnswers[q.key]===o?"checked":"";
-        qhtml+=`<label><input type='radio' name='${q.key}' value='${o}' ${checked}> ${o}</label><br>`;
-      });
-    });
-    qhtml+="</div>";
-    el.innerHTML+=qhtml;
+function renderPart4(){
+  const el = document.getElementById("part4");
+  part4Essay.forEach(item => {
+    const val = essayAnswers[item.key] || "";
+    el.innerHTML += `
+      <div class="essayItem">
+        <div><b>${item.q}</b></div>
+        <div>→ <b>${item.starter}</b> <input type="text" class="essayInput" data-key="${item.key}" value="${val}" placeholder="Nhập phần viết lại câu..." /></div>
+      </div>
+    `;
   });
 }
 
-renderPart1(); renderPart2(); renderPart3();
+renderPart1();
+renderMcqGroup(document.getElementById("part2"), part2);
+renderMcqGroup(document.getElementById("part3"), part3);
+renderPart4();
 
-// ---------------- SAVE ANSWERS ----------------
-document.addEventListener("change",e=>{
-  if(e.target.type==="radio" && !locked){
-    studentAnswers[e.target.name]=e.target.value;
+// ---------------- PROGRESS BAR ----------------
+const TOTAL_Q = Object.keys(answerKey).length + part4Essay.length;
+
+function countCompleted(){
+  const mcqDone = Object.keys(answerKey).filter(k => !!studentAnswers[k]).length;
+  const essayDone = part4Essay.filter(e => (essayAnswers[e.key] || "").trim().length > 0).length;
+  return mcqDone + essayDone;
+}
+
+function updateProgress(){
+  const done = countCompleted();
+  const percent = Math.round((done / TOTAL_Q) * 100);
+  const bar = document.getElementById("progressBar");
+  bar.style.width = percent + "%";
+  bar.innerText = `${done} / ${TOTAL_Q}`;
+}
+updateProgress();
+
+document.addEventListener("change", e => {
+  if(e.target.type === "radio" && !locked){
+    studentAnswers[e.target.name] = e.target.value;
     updateProgress();
   }
 });
 
-// ---------------- PROGRESS BAR ----------------
-const TOTAL_Q = 40; // tổng câu đề thi
-
-function updateProgress(){
-  let done = Object.keys(studentAnswers).length;
-  let percent = Math.round((done / TOTAL_Q) * 100);
-
-  let bar = document.getElementById("progressBar");
-  bar.style.width = percent + "%";
-  bar.innerText = done + " / " + TOTAL_Q;
-}
-updateProgress();
+document.addEventListener("input", e => {
+  if(e.target.classList.contains("essayInput") && !locked){
+    essayAnswers[e.target.dataset.key] = e.target.value;
+    updateProgress();
+  }
+});
 
 // ---------------- TIMER ----------------
-let totalTime = 50 * 60;
+let totalTime = TOTAL_TIME_SECONDS;
 const timerEl = document.getElementById("timer");
 
-setInterval(() => {
-  let m = Math.floor(totalTime / 60);
-  let s = totalTime % 60;
+function formatMMSS(sec){
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r < 10 ? "0" + r : r}`;
+}
 
-  timerEl.innerText = "Time: " + m + ":" + (s < 10 ? "0" + s : s);
-
-  // 🔴 Đổi màu khi còn dưới 5 phút (300s)
-  if (totalTime <= 300) {
-    timerEl.classList.add("timeWarning");
-  }
-
+const timerInterval = setInterval(() => {
+  timerEl.innerText = "⏱️ Time: " + formatMMSS(totalTime);
+  if(totalTime <= 300) timerEl.classList.add("timeWarning");
   totalTime--;
-
-  // Auto stop khi hết giờ
-  if (totalTime < 0) {
-    timerEl.innerText = "Time: 00:00";
+  if(totalTime < 0){
+    timerEl.innerText = "⏱️ Time: 00:00";
     clearInterval(timerInterval);
   }
 }, 1000);
 
-// ---------------- SUBMIT ----------------
-document.getElementById("submitBtn").onclick=function(){
-  if(locked) return;
-  if(!confirm("Bạn muốn nộp bài?")) return;
-  locked=true;
-  document.body.classList.add("locked");
-
-  let correct=0; let total=Object.keys(answerKey).length;
-  let report="";
-
-for(let k in answerKey){
-  let stu = studentAnswers[k] || "∅";
-  let cor = answerKey[k];
-  if(stu === cor) correct++;
-  report += `Câu ${k}: Bạn chọn ${stu} | Đáp án ${cor}\n`;
+function getFinalStudentName(){
+  if(nameSelect.value === "__OTHER__"){
+    return customNameInput.value.trim();
+  }
+  return nameSelect.value.trim();
 }
 
-report += "\n\n===== GIẢI THÍCH =====\n";
-report += explanationText;
+// ---------------- SUBMIT ----------------
+document.getElementById("submitBtn").onclick = async function(){
+  if(locked) return;
 
+  const studentName = getFinalStudentName();
+  const studentClass = document.getElementById("studentClass").value.trim();
 
-
-  let score10=(correct/total*10).toFixed(2);
-  document.getElementById("resultBox").style.display="block";
-  document.getElementById("score").innerText=`Kết quả: ${correct}/${total} (~${score10}/10)`;
-  document.getElementById("explainArea").value=report;
-};
-
-// ---------------- EXPORT PDF ----------------
-// ---------------- EXPORT PDF (BY SECTION) ----------------
-document.getElementById("exportPdfBtn").onclick = function () {
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-
-  let y = 12;
-  const lineHeight = 7;
-
-  function addLine(text) {
-    if (y > 280) {
-      doc.addPage();
-      y = 12;
-    }
-    doc.text(text, 10, y);
-    y += lineHeight;
-  }
-
-  // ===== HEADER =====
-  addLine("THI THU THPTQG - BANG GHI DAP AN HOC SINH");
-  addLine("=====================================");
-  addLine("");
-
-  // ===== SECTION 1 =====
-  addLine("SECTION 1 - Utterance Ordering");
-  part1.forEach((q, idx) => {
-    const ans = studentAnswers[q.key] || "∅";
-    addLine(`Q${idx + 1}: ${ans}`);
-  });
-
-  addLine("");
-  addLine("-------------------------------------");
-  addLine("");
-
-  // ===== SECTION 2 =====
-  addLine("SECTION 2 - Cloze Passage");
-  let countP2 = 6;
-  part2.forEach(p => {
-    p.questions.forEach(q => {
-      const ans = studentAnswers[q.key] || "∅";
-      addLine(`Q${countP2}: ${ans}`);
-      countP2++;
-    });
-  });
-
-  addLine("");
-  addLine("-------------------------------------");
-  addLine("");
-
-  // ===== SECTION 3 =====
-  addLine("SECTION 3 - Reading Comprehension");
-  let countP3 = 23;
-  part3.forEach(p => {
-    p.questions.forEach(q => {
-      const ans = studentAnswers[q.key] || "∅";
-      addLine(`Q${countP3}: ${ans}`);
-      countP3++;
-    });
-  });
-
-  // ===== NOTES =====
-  addLine("");
-  addLine("=====================================");
-  addLine("GHI CHU CUA THI SINH:");
-  const note = document.getElementById("noteArea").value || "(Khong co)";
-  doc.text(note, 10, y, { maxWidth: 180 });
-
-  doc.save("Record_Dap_An_Hoc_Sinh.pdf");
-};
-
-let lastSelection = null;
-
-// Khi bôi chữ
-document.addEventListener("mouseup", function(e) {
-  const sel = window.getSelection();
-  if (!sel.toString().trim()) return;
-
-  const range = sel.getRangeAt(0);
-  lastSelection = range;
-  toggleHighlight(range);
-  sel.removeAllRanges(); // bỏ selection xanh
-});
-
-// Toggle highlight function
-function toggleHighlight(range) {
-  if (!range) return;
-
-  // Nếu vùng đã nằm trong highlight → remove
-  if (range.startContainer.parentElement?.classList.contains("highlight")) {
-    removeHighlight(range.startContainer.parentElement);
+  if(!studentName || !studentClass){
+    alert("Vui lòng chọn hoặc nhập đầy đủ Họ và Tên và chọn Lớp trước khi nộp bài!");
     return;
   }
 
-  const span = document.createElement("span");
-  span.className = "highlight";
-  span.appendChild(range.extractContents());
-  range.insertNode(span);
-}
+  if(!confirm("Bạn chắc chắn muốn nộp chứ?")) return;
 
-// Click vào highlight để xoá
-document.addEventListener("click", function(e) {
-  if (e.target.classList.contains("highlight")) {
-    removeHighlight(e.target);
+  locked = true;
+  clearInterval(timerInterval);
+  document.body.classList.add("locked");
+
+  const timeSpentSeconds = Math.min(TOTAL_TIME_SECONDS, Math.max(0, TOTAL_TIME_SECONDS - Math.max(0, totalTime)));
+  const timeSpentFormatted = `${formatMMSS(timeSpentSeconds)} / ${formatMMSS(TOTAL_TIME_SECONDS)}`;
+
+  // Chấm trắc nghiệm
+  let correct = 0;
+  const totalMcq = Object.keys(answerKey).length;
+  const mcqDetails = {};
+  const reviewListEl = document.getElementById("reviewList");
+  reviewListEl.innerHTML = "<h3>Chi tiết kết quả Trắc nghiệm:</h3>";
+
+  let report = `Họ và Tên: ${studentName} | Lớp: ${studentClass} | Mã đề: ${EXAM_CODE}\n`;
+  report += `Thời gian hoàn thành: ${timeSpentFormatted}\n\n`;
+
+  for(const k in answerKey){
+    const stu = studentAnswers[k] || "∅";
+    const cor = answerKey[k];
+    const isRight = stu === cor;
+    if(isRight) correct++;
+    mcqDetails[k] = { student: stu, key: cor, result: isRight ? "ĐÚNG" : "SAI" };
+
+    report += `Câu ${k}: Bạn chọn ${stu} | Đáp án ${cor} (${isRight ? "ĐÚNG" : "SAI"})\n`;
+    reviewListEl.innerHTML += `<div class="reviewCard ${isRight ? "reviewCorrect" : "reviewWrong"}"><b>${k}</b>: Bạn chọn <b>${stu}</b> | Đáp án: <b>${cor}</b> → ${isRight ? "ĐÚNG" : "SAI"}</div>`;
   }
+
+  // Tự luận: không chấm điểm, chỉ hiện đáp án đối chiếu
+  reviewListEl.innerHTML += "<h3>Phần Tự luận (GV chấm tay - Đáp án đối chiếu):</h3>";
+  const essayPayload = part4Essay.map(item => {
+    const stuText = (essayAnswers[item.key] || "").trim();
+    const fullStu = stuText ? `${item.starter} ${stuText}`.replace(/\s+/g, " ").trim() : "(Chưa làm)";
+    report += `${item.q}\n  Bài làm: ${fullStu}\n  Đáp án đối chiếu: ${item.answerRef}\n`;
+    reviewListEl.innerHTML += `
+      <div class="reviewCard reviewEssay">
+        <div><b>${item.q}</b></div>
+        <div>Bài làm của bạn: <b>${fullStu}</b></div>
+        <div>Đáp án đối chiếu: <b>${item.answerRef}</b> (Chờ GV chấm tay)</div>
+      </div>
+    `;
+    return {
+      key: item.key,
+      question: item.q,
+      studentAnswer: fullStu,
+      referenceAnswer: item.answerRef
+    };
+  });
+
+  report += "\n===== GIẢI THÍCH =====\n" + explanationText;
+
+  const score10 = (correct / totalMcq * 10).toFixed(2);
+  document.getElementById("resultBox").style.display = "block";
+  document.getElementById("score").innerText = `Trắc nghiệm: ${correct}/${totalMcq} (~${score10}/10) | Tự luận: Chờ GV chấm`;
+  document.getElementById("timeSummary").innerText = `⏱️ Thời gian hoàn thành: ${timeSpentFormatted}`;
+  document.getElementById("explainArea").value = report;
+
+  // Gửi lên Google Drive Excel qua Apps Script
+  const statusEl = document.getElementById("saveStatus");
+  statusEl.textContent = "Đang lưu kết quả lên Google Drive...";
+
+  const payload = {
+    submittedAt: new Date().toISOString(),
+    examCode: EXAM_CODE,
+    studentName,
+    studentClass,
+    timeSpentSeconds,
+    totalTimeSeconds: TOTAL_TIME_SECONDS,
+    timeSpentDisplay: timeSpentFormatted,
+    mcqCorrect: correct,
+    mcqTotal: totalMcq,
+    score10,
+    mcqDetails,
+    essayPayload,
+    note: document.getElementById("noteArea").value || ""
+  };
+
+  try {
+    if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_")){
+      statusEl.textContent = "Chưa cấu hình APPS_SCRIPT_URL (chỉ hiển thị kết quả trên máy).";
+    } else {
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      statusEl.textContent = "✅ Đã gửi bài làm, thời gian hoàn thành và bảng đối chiếu lên Google Drive.";
+    }
+  } catch(err){
+    statusEl.textContent = "Lỗi khi gửi lên Drive: " + err.message;
+  }
+};
+
+// ---------------- EXPORT PDF ----------------
+document.getElementById("exportPdfBtn").onclick = function(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let y = 12;
+  const addLine = (text) => {
+    if(y > 280){ doc.addPage(); y = 12; }
+    doc.text(text, 10, y);
+    y += 7;
+  };
+
+  const spentSec = Math.min(TOTAL_TIME_SECONDS, Math.max(0, TOTAL_TIME_SECONDS - Math.max(0, totalTime)));
+  addLine(`THI THU THPTQG - MA DE: ${EXAM_CODE}`);
+  addLine(`Ho ten: ${getFinalStudentName() || "(Chua chon)"} | Lop: ${document.getElementById("studentClass").value || "(Chua chon)"}`);
+  addLine(`Thoi gian lam bai: ${formatMMSS(spentSec)} / ${formatMMSS(TOTAL_TIME_SECONDS)}`);
+  addLine("=========================================");
+  Object.keys(answerKey).forEach(k => addLine(`${k}: ${studentAnswers[k] || "∅"}`));
+  addLine("--- TU LUAN ---");
+  part4Essay.forEach(item => {
+    const t = (essayAnswers[item.key] || "").trim();
+    addLine(`${item.key}: ${item.starter} ${t || "(Chua lam)"}`);
+  });
+  doc.save(`BaiLam_${EXAM_CODE}.pdf`);
+};
+
+// ---------------- HIGHLIGHT ----------------
+document.addEventListener("mouseup", function(){
+  const sel = window.getSelection();
+  if(!sel.toString().trim()) return;
+  const range = sel.getRangeAt(0);
+  if(range.startContainer.parentElement?.classList.contains("highlight")){
+    removeHighlight(range.startContainer.parentElement);
+  } else {
+    const span = document.createElement("span");
+    span.className = "highlight";
+    span.appendChild(range.extractContents());
+    range.insertNode(span);
+  }
+  sel.removeAllRanges();
 });
 
-function removeHighlight(el) {
+document.addEventListener("click", function(e){
+  if(e.target.classList.contains("highlight")) removeHighlight(e.target);
+});
+
+function removeHighlight(el){
   const parent = el.parentNode;
-  while (el.firstChild) {
-    parent.insertBefore(el.firstChild, el);
-  }
+  while(el.firstChild) parent.insertBefore(el.firstChild, el);
   parent.removeChild(el);
 }
-
-
-
-
-
 </script>
 </body>
 </html>
